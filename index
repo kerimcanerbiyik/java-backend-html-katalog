@@ -1,0 +1,1042 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java Back-End & Veritabanı Canlı Komut Kümeleri Kataloğu (Süper Kodum / Basit Kodum)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-alt: #1b2742;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --accent: #f59e0b;
+      --success: #10b981;
+      --purple: #a78bfa;
+      --pink: #f472b6;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --border: #283655;
+      --code-bg: #070c17;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 1.4rem 1rem;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 0.3rem;
+      max-width: 820px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .formula-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.85rem;
+    }
+
+    .formula-pill {
+      background-color: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--primary);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 1rem;
+      flex: 1;
+    }
+
+    /* Üst Kontrol ve Canlı Veritabanı Simülatörü Çubuğu */
+    .control-panel {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 0.75rem;
+      align-items: end;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .field-group label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    input[type="text"], select {
+      width: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.65rem 0.8rem;
+      font-size: 0.9rem;
+    }
+
+    input[type="text"]:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .btn {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.65rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: all 0.15s;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #041d2e;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+      color: #ffffff;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+      color: #032218;
+      border-color: var(--success);
+    }
+
+    .btn-success:hover {
+      opacity: 0.9;
+      color: #032218;
+    }
+
+    /* Mimari Akış Şeması */
+    .arch-banner {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .arch-flow {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .flow-node {
+      padding: 0.35rem 0.65rem;
+      border-radius: 0.45rem;
+      border: 1px solid var(--border);
+      background-color: var(--bg);
+    }
+
+    .flow-upper {
+      color: var(--accent);
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .flow-lower {
+      color: var(--success);
+      border-color: rgba(16, 185, 129, 0.4);
+    }
+
+    .flow-html {
+      color: var(--primary);
+      border-color: rgba(56, 189, 248, 0.4);
+    }
+
+    /* Kategori Sekmeleri */
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 1rem;
+    }
+
+    .cat-tab {
+      background-color: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 0.5rem;
+      padding: 0.5rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .cat-tab.active {
+      background-color: var(--primary);
+      color: #041d2e;
+      border-color: var(--primary);
+    }
+
+    /* Küme Kartları Izgarası */
+    .clusters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(560px, 1fr));
+      gap: 1rem;
+    }
+
+    .cluster-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 0.85rem;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .cluster-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.65rem;
+    }
+
+    .cluster-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .cluster-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .cluster-badge {
+      background-color: rgba(245, 158, 11, 0.15);
+      color: var(--accent);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+      padding: 0.2rem 0.55rem;
+      border-radius: 0.4rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .step-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    pre {
+      background-color: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 0.55rem;
+      padding: 0.75rem;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    .kw-upper {
+      color: #fbbf24;
+      font-weight: 700;
+    }
+
+    .kw-new {
+      color: #f472b6;
+      font-weight: 700;
+    }
+
+    .kw-lower {
+      color: #34d399;
+      font-weight: 700;
+    }
+
+    .kw-str {
+      color: #38bdf8;
+    }
+
+    .kw-cmt {
+      color: #64748b;
+      font-style: italic;
+    }
+
+    .cluster-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.2rem;
+    }
+
+    .commands-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .cmd-chip {
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--success);
+      padding: 0.15rem 0.45rem;
+      border-radius: 0.35rem;
+      font-family: monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    /* Canlı HTML Çıktı & Veritabanı Önizleme Modal / Alanı */
+    .live-preview-box {
+      background-color: var(--code-bg);
+      border: 1px dashed var(--success);
+      border-radius: 0.55rem;
+      padding: 0.75rem;
+      font-size: 0.82rem;
+      display: none;
+    }
+
+    .live-preview-box.open {
+      display: block;
+    }
+
+    .live-preview-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.4rem;
+      color: var(--success);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .rendered-html-sample {
+      background-color: #f8fafc;
+      color: #0f172a;
+      padding: 0.65rem;
+      border-radius: 0.45rem;
+      margin-top: 0.45rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1.2rem;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 768px) {
+      .control-panel {
+        grid-template-columns: 1fr;
+      }
+      .clusters-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>☕ Java Back-End & Canlı Veritabanı → HTML Dönüşüm Kataloğu</h1>
+    <p>Hiçbir Şey Bilmeyen Yazılımcı İçin Bile Adım Adım Küme Rehberi • Büyük Harf Klonlama (`new`) + Küçük Harf Nokta Zinciri (`.komut()`) + Saf HTML Çıktı</p>
+    <div class="formula-bar">
+      <span class="formula-pill">1. BÜYÜK HARF = Küme Sınıfı (new ile Klonlanır)</span>
+      <span class="formula-pill">2. küçükHarf = Eylem / Komut (Nokta ile Çağrılır)</span>
+      <span class="formula-pill">3. Model → Service → Controller → Saf HTML</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- MİMARİ FORMÜL ÖZETİ -->
+    <section class="arch-banner">
+      <div class="arch-flow">
+        <span class="flow-node flow-upper">VERITABANI db = new VERITABANI();</span>
+        <span>➔</span>
+        <span class="flow-node flow-lower">db.baglan().tablo("urunler").bul()</span>
+        <span>➔</span>
+        <span class="flow-node flow-html">&lt;table&gt;...&lt;/table&gt; (Canlı HTML)</span>
+      </div>
+      <span style="font-size:0.78rem; color:var(--muted);">Gereksiz anahtar kelime (private, static, final, override) YOK • %100 Çevrimdışı</span>
+    </section>
+
+    <!-- ARAMA VE FİLTRE PANELİ -->
+    <section class="control-panel">
+      <div class="field-group">
+        <label for="searchInput">🔍 Komut, Sınıf (BÜYÜK HARF) veya İşlem Ara (Örn: ekle, sil, JOIN, json, form, tablo)</label>
+        <input type="text" id="searchInput" placeholder="Aramak istediğiniz komutu veya küme adını yazın...">
+      </div>
+
+      <div class="field-group">
+        <label for="layerSelect">📂 Katman Filtresi</label>
+        <select id="layerSelect">
+          <option value="ALL">Tüm Kümeler (16 Dev Küme)</option>
+          <option value="DB">1. Veritabanı & SQL Kümeleri (JDBC / SQL)</option>
+          <option value="MODEL">2. Model & Veri Taşıma Kümeleri</option>
+          <option value="SERVICE">3. Service & Hikaye Zinciri Kümeleri</option>
+          <option value="CONTROLLER">4. Controller & Canlı HTML Üretim Kümeleri</option>
+        </select>
+      </div>
+
+      <button type="button" class="btn btn-primary" id="runAllBtn">▶ Tüm Kümeleri Canlı Çalıştır</button>
+    </section>
+
+    <!-- KATEGORİ SEKMELERİ -->
+    <div class="category-tabs" id="categoryTabs">
+      <button type="button" class="cat-tab active" data-cat="ALL">Tümü (16 Küme)</button>
+      <button type="button" class="cat-tab" data-cat="DB">🗄️ Veritabanı & SQL</button>
+      <button type="button" class="cat-tab" data-cat="MODEL">📦 Model & Nesne Klonlama</button>
+      <button type="button" class="cat-tab" data-cat="SERVICE">⚙️ Service & İş Mantığı</button>
+      <button type="button" class="cat-tab" data-cat="CONTROLLER">🌐 Controller → HTML Dönüşümü</button>
+    </div>
+
+    <!-- KÜME KARTLARI -->
+    <section class="clusters-grid" id="clustersGrid"></section>
+  </main>
+
+  <footer>
+    Telifsiz Java Back-End & Canlı Veritabanı → HTML Komut Kümeleri Kataloğu • Saf HTML5, CSS3 & Vanilla JS (Çevrimdışı Çalışır)
+  </footer>
+
+  <script>
+    // Java Back-End & Veritabanı → Canlı HTML Dönüşüm Kümeleri Veri Tabanı
+    const JAVA_CLUSTERS = [
+      {
+        id: "kume_1",
+        layer: "DB",
+        badge: "Küme 01 • Veritabanı Bağlantısı",
+        title: "VERITABANI — Canlı Bağlantı & Havuz Kümesi",
+        subtitle: "Büyük harfli VERITABANI sınıfı 'new' ile klonlanır, küçük harfli nokta zinciriyle canlı veritabanına bağlanır.",
+        commands: ["baglan()", "veritabaniSec()", "otomatikKaydet()", "durumKontrol()", "kapat()"],
+        javaDefinition: `// 1. KÜME TANIMI (Büyük Harfli Sınıf - Gereksiz Anahtar Kelime Yok)
+class VERITABANI {
+    String adres;
+    String kullanici;
+    String sifre;
+
+    VERITABANI baglan(String adres, String kullanici, String sifre) {
+        this.adres = adres;
+        this.kullanici = kullanici;
+        this.sifre = sifre;
+        return this;
+    }
+
+    VERITABANI otomatikKaydet(boolean aktif) { return this; }
+    String durumKontrol() { return "BAGLI: " + this.adres; }
+}`,
+        javaUsage: `// 2. KLONLAMA (new) VE NOKTA ZİNCİRİ İLE ÇAĞIRMA
+VERITABANI db = new VERITABANI();
+String durum = db.baglan("jdbc:postgresql://localhost:5432/canli_db", "admin", "1234")
+                 .otomatikKaydet(true)
+                 .durumKontrol();`,
+        htmlOutputCode: `<div class="db-status ok">🟢 Veritabanı Canlı Durum: BAGLI (jdbc:postgresql://localhost:5432/canli_db)</div>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#dcfce7; color:#166534; border-radius:6px; font-weight:700;">🟢 Veritabanı Canlı Durum: BAGLI (jdbc:postgresql://localhost:5432/canli_db)</div>`
+      },
+      {
+        id: "kume_2",
+        layer: "DB",
+        badge: "Küme 02 • Tablo & Şema Kurulumu",
+        title: "TABLO — Canlı Tablo & Sütun Oluşturma Kümesi",
+        subtitle: "Veritabanında yeni tablo ve sütunları tek hikaye zinciriyle oluşturur.",
+        commands: ["olustur()", "birincilAnahtar()", "metinSutunu()", "sayiSutunu()", "tarihSutunu()"],
+        javaDefinition: `class TABLO {
+    String tabloAdi;
+    List<String> sutunlar = new ArrayList<>();
+
+    TABLO olustur(String tabloAdi) { this.tabloAdi = tabloAdi; return this; }
+    TABLO birincilAnahtar(String ad) { sutunlar.add(ad + " SERIAL PRIMARY KEY"); return this; }
+    TABLO metinSutunu(String ad) { sutunlar.add(ad + " VARCHAR(255)"); return this; }
+    TABLO sayiSutunu(String ad) { sutunlar.add(ad + " DECIMAL(10,2)"); return this; }
+    String sqlUret() { return "CREATE TABLE " + tabloAdi + " (" + String.join(", ", sutunlar) + ");"; }
+}`,
+        javaUsage: `// KLONLA VE TAK TAK TAK ÇAĞIR
+TABLO urunTablosu = new TABLO();
+String sql = urunTablosu.olustur("urunler")
+                        .birincilAnahtar("id")
+                        .metinSutunu("urun_adi")
+                        .sayiSutunu("fiyat")
+                        .sqlUret();`,
+        htmlOutputCode: `<pre class="sql-box">CREATE TABLE urunler (id SERIAL PRIMARY KEY, urun_adi VARCHAR(255), fiyat DECIMAL(10,2));</pre>`,
+        livePreviewHtml: `<div style="font-family:monospace; background:#0f172a; color:#38bdf8; padding:8px; border-radius:6px;">CREATE TABLE urunler (id SERIAL PRIMARY KEY, urun_adi VARCHAR(255), fiyat DECIMAL(10,2));</div>`
+      },
+      {
+        id: "kume_3",
+        layer: "DB",
+        badge: "Küme 03 • Veri Ekleme (INSERT)",
+        title: "KAYIT_EKLE — Canlı Veritabanına Kayıt Ekleme Kümesi",
+        subtitle: "Formdan veya nesneden gelen veriyi canlı veritabanı tablosuna güvenli parametrelerle yazar.",
+        commands: ["tabloya()", "alan()", "ekle()", "sonIdGetir()"],
+        javaDefinition: `class KAYIT_EKLE {
+    String tablo;
+    Map<String, Object> veriler = new LinkedHashMap<>();
+
+    KAYIT_EKLE tabloya(String tablo) { this.tablo = tablo; return this; }
+    KAYIT_EKLE alan(String sutun, Object deger) { veriler.put(sutun, deger); return this; }
+    int ekle() { return 101; } // Eklenen kaydın canlı ID'si
+}`,
+        javaUsage: `// KLONLA VE KAYIT EKLE
+KAYIT_EKLE ekleyici = new KAYIT_EKLE();
+int yeniId = ekleyici.tabloya("urunler")
+                     .alan("urun_adi", "Mekanik Klavye")
+                     .alan("fiyat", 2450.00)
+                     .ekle();`,
+        htmlOutputCode: `<div class="alert-success">✅ Yeni kayıt canlı veritabanına eklendi! Kayıt ID: #101 (Mekanik Klavye - 2450.00 TL)</div>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#e0f2fe; color:#075985; border-radius:6px; font-weight:700;">✅ Yeni kayıt canlı veritabanına eklendi! Kayıt ID: #101 (Mekanik Klavye - 2450.00 TL)</div>`
+      },
+      {
+        id: "kume_4",
+        layer: "DB",
+        badge: "Küme 04 • Veri Sorgulama (SELECT)",
+        title: "SORGU — Canlı Veri Okuma, Filtreleme & Sıralama Kümesi",
+        subtitle: "Veritabanından canlı verileri koşula göre filtreler, sıralar ve listeler.",
+        commands: ["tablodan()", "kosul()", "sirala()", "limit()", "listele()"],
+        javaDefinition: `class SORGU {
+    String tablo;
+    String filtre = "";
+    String siralama = "";
+
+    SORGU tablodan(String tablo) { this.tablo = tablo; return this; }
+    SORGU kosul(String filtre) { this.filtre = filtre; return this; }
+    SORGU sirala(String siralama) { this.siralama = siralama; return this; }
+    List<URUN> listele() { return CANLI_DB.getir(tablo, filtre, siralama); }
+}`,
+        javaUsage: `// KLONLA VE CANLI LİSTEYİ ÇEK
+SORGU sorgu = new SORGU();
+List<URUN> aktifUrunler = sorgu.tablodan("urunler")
+                               .kosul("stok > 0")
+                               .sirala("fiyat ASC")
+                               .listele();`,
+        htmlOutputCode: `<ul><li>Mekanik Klavye — 2.450 ₺</li><li>2K Monitör — 8.900 ₺</li></ul>`,
+        livePreviewHtml: `<ul style="margin-left:18px; font-weight:600;"><li>Mekanik Klavye — 2.450 ₺ (Stokta)</li><li>2K Monitör — 8.900 ₺ (Stokta)</li></ul>`
+      },
+      {
+        id: "kume_5",
+        layer: "DB",
+        badge: "Küme 05 • Veri Güncelleme (UPDATE)",
+        title: "GUNCELLE — Canlı Kayıt Güncelleme Kümesi",
+        subtitle: "ID veya koşul belirterek mevcut veritabanı kaydını anında günceller.",
+        commands: ["tabloda()", "idBul()", "yeniDeger()", "uygula()"],
+        javaDefinition: `class GUNCELLE {
+    String tablo;
+    int id;
+    Map<String, Object> degisiklikler = new LinkedHashMap<>();
+
+    GUNCELLE tabloda(String tablo) { this.tablo = tablo; return this; }
+    GUNCELLE idBul(int id) { this.id = id; return this; }
+    GUNCELLE yeniDeger(String alan, Object deger) { degisiklikler.put(alan, deger); return this; }
+    boolean uygula() { return true; }
+}`,
+        javaUsage: `// KLONLA VE FİYAT GÜNCELLE
+GUNCELLE guncelleyici = new GUNCELLE();
+boolean sonuc = guncelleyici.tabloda("urunler")
+                            .idBul(101)
+                            .yeniDeger("fiyat", 2190.00)
+                            .uygula();`,
+        htmlOutputCode: `<span class="badge-updated">🔄 ID #101 güncellendi: Yeni Fiyat 2.190,00 ₺</span>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#fef3c7; color:#92400e; border-radius:6px; font-weight:700;">🔄 ID #101 canlı veritabanında güncellendi: Yeni Fiyat 2.190,00 ₺</div>`
+      },
+      {
+        id: "kume_6",
+        layer: "DB",
+        badge: "Küme 06 • Kayıt Silme (DELETE)",
+        title: "SIL — Canlı Kayıt Silme & Arşivleme Kümesi",
+        subtitle: "İstenmeyen kaydı canlı tablodan siler veya yumuşak silme (arsivle) uygular.",
+        commands: ["tablodan()", "idSec()", "arsivle()", "kaliciSil()"],
+        javaDefinition: `class SIL {
+    String tablo;
+    int id;
+
+    SIL tablodan(String tablo) { this.tablo = tablo; return this; }
+    SIL idSec(int id) { this.id = id; return this; }
+    String kaliciSil() { return "SILINDI: #" + id; }
+}`,
+        javaUsage: `// KLONLA VE KAYDI SİL
+SIL silici = new SIL();
+String mesaj = silici.tablodan("urunler")
+                     .idSec(101)
+                     .kaliciSil();`,
+        htmlOutputCode: `<div class="alert-danger">🗑️ Kayıt kalıcı olarak silindi (SILINDI: #101)</div>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#fee2e2; color:#991b1b; border-radius:6px; font-weight:700;">🗑️ Kayıt canlı veritabanından silindi (SILINDI: #101)</div>`
+      },
+      {
+        id: "kume_7",
+        layer: "DB",
+        badge: "Küme 07 • Tablo Birleştirme (JOIN)",
+        title: "BIRLESTIR — İlişkisel Tablo Birleştirme (JOIN) Kümesi",
+        subtitle: "Müşteriler ve Siparişler gibi iki ayrı canlı tabloyu ortak anahtar üzerinden birleştirir.",
+        commands: ["anaTablo()", "yanTablo()", "eslestir()", "getir()"],
+        javaDefinition: `class BIRLESTIR {
+    String solTablo, sagTablo, anahtar;
+
+    BIRLESTIR anaTablo(String t) { this.solTablo = t; return this; }
+    BIRLESTIR yanTablo(String t) { this.sagTablo = t; return this; }
+    BIRLESTIR eslestir(String k) { this.anahtar = k; return this; }
+    List<String> getir() { return List.of("Kerimcan -> Sipariş #501 (4.200 ₺)"); }
+}`,
+        javaUsage: `// KLONLA VE İKİ TABLOYU BİRLEŞTİR
+BIRLESTIR join = new BIRLESTIR();
+List<String> rapor = join.anaTablo("musteriler")
+                         .yanTablo("siparisler")
+                         .eslestir("musteri_id")
+                         .getir();`,
+        htmlOutputCode: `<div class="join-row">🔗 Kerimcan ➔ Sipariş #501 (4.200 ₺)</div>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#f1f5f9; border-left:4px solid #0284c7; font-weight:700;">🔗 Müşteri + Sipariş JOIN Sonucu: Kerimcan ➔ Sipariş #501 (4.200 ₺)</div>`
+      },
+      {
+        id: "kume_8",
+        layer: "DB",
+        badge: "Küme 08 • İşlem Güvenliği (TRANSACTION)",
+        title: "ISLEM_GUVENLIGI — Atomik Banka / Stok İşlemi Kümesi",
+        subtitle: "Birden fazla veritabanı adımını tek pakette çalıştırır; hata olursa geri alır (rollback).",
+        commands: ["baslat()", "adimEkle()", "onayla()", "geriAl()"],
+        javaDefinition: `class ISLEM_GUVENLIGI {
+    boolean basarili = true;
+
+    ISLEM_GUVENLIGI baslat() { return this; }
+    ISLEM_GUVENLIGI adimEkle(String sql) { return this; }
+    String onayla() { return basarili ? "COMMIT_TAMAM" : "ROLLBACK_YAPILDI"; }
+}`,
+        javaUsage: `// KLONLA VE GÜVENLİ İŞLEM YAP
+ISLEM_GUVENLIGI tx = new ISLEM_GUVENLIGI();
+String durum = tx.baslat()
+                 .adimEkle("UPDATE stok SET adet = adet - 1 WHERE id = 101")
+                 .adimEkle("INSERT INTO satislar (urun_id) VALUES (101)")
+                 .onayla();`,
+        htmlOutputCode: `<span class="tx-ok">🔒 Transaction Durumu: COMMIT_TAMAM</span>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#dcfce7; color:#14532d; border-radius:6px; font-weight:700;">🔒 Transaction Durumu: COMMIT_TAMAM (Stok düşüldü ve satış kaydedildi)</div>`
+      },
+      {
+        id: "kume_9",
+        layer: "MODEL",
+        badge: "Küme 09 • Model Sınıfı Klonlama",
+        title: "MODEL_NESNE — Veritabanı Satırını Nesneye Dönüştürme Kümesi",
+        subtitle: "Veritabanından gelen ham satırı büyük harfli MODEL sınıfına klonlar ve temizler.",
+        commands: ["klonla()", "alanDoldur()", "dogrula()", "ozetVer()"],
+        javaDefinition: `class URUN_MODEL {
+    int id;
+    String ad;
+    double fiyat;
+
+    URUN_MODEL klonla() { return new URUN_MODEL(); }
+    URUN_MODEL alanDoldur(int id, String ad, double fiyat) {
+        this.id = id; this.ad = ad; this.fiyat = fiyat;
+        return this;
+    }
+    String ozetVer() { return "#" + id + " " + ad + " (" + fiyat + " TL)"; }
+}`,
+        javaUsage: `// BÜYÜK HARFLİ MODEL SINIFINI KLONLA
+URUN_MODEL sablon = new URUN_MODEL();
+URUN_MODEL urun1 = sablon.klonla().alanDoldur(1, "Laptop Standı", 650.0);
+URUN_MODEL urun2 = sablon.klonla().alanDoldur(2, "USB-C Hub", 480.0);`,
+        htmlOutputCode: `<div class="model-card">#1 Laptop Standı (650.0 TL) | #2 USB-C Hub (480.0 TL)</div>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#ede9fe; color:#5b21b6; border-radius:6px; font-weight:700;">📦 Klonlanan Modeller: #1 Laptop Standı (650.0 TL) | #2 USB-C Hub (480.0 TL)</div>`
+      },
+      {
+        id: "kume_10",
+        layer: "MODEL",
+        badge: "Küme 10 • Veri Doğrulama (Validation)",
+        title: "DOGRULA — Gelen Form & API Verisini Kontrol Kümesi",
+        subtitle: "Veritabanına yazmadan önce boş alan, e-posta ve fiyat sınırlarını zincirleme kontrol eder.",
+        commands: ["veriAl()", "bosOlamaz()", "sayiPozitifMi()", "gecerliMi()"],
+        javaDefinition: `class DOGRULA {
+    boolean gecerli = true;
+
+    DOGRULA bosOlamaz(String metin) { if (metin == null || metin.isBlank()) gecerli = false; return this; }
+    DOGRULA sayiPozitifMi(double sayi) { if (sayi <= 0) gecerli = false; return this; }
+    boolean gecerliMi() { return gecerli; }
+}`,
+        javaUsage: `// KLONLA VE TEK SATIRDA DOĞRULA
+DOGRULA kontrol = new DOGRULA();
+boolean uygun = kontrol.bosOlamaz("Kablosuz Mouse")
+                       .sayiPozitifMi(890.0)
+                       .gecerliMi();`,
+        htmlOutputCode: `<span class="valid-pill">✔ Veri Doğrulama: Geçerli (true)</span>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#dcfce7; color:#166534; border-radius:6px; font-weight:700;">✔ Veri Doğrulama Sonucu: Geçerli (true) — Veritabanına yazılabilir</div>`
+      },
+      {
+        id: "kume_11",
+        layer: "SERVICE",
+        badge: "Küme 11 • Hikaye Akışı Service Kümesi",
+        title: "SERVIS_AKISI — Nesne + Eylem Hikaye Zinciri Kümesi",
+        subtitle: "Ali.ata.bak() mantığıyla veritabanı sorgusunu, hesaplamayı ve sonucu tek akışta birleştirir.",
+        commands: ["musteriBul()", "sepetiHesapla()", "indirimUygula()", "siparisiKaydet()"],
+        javaDefinition: `class SIPARIS_SERVIS {
+    double toplam = 0;
+
+    SIPARIS_SERVIS sepetiHesapla(double tutar) { this.toplam = tutar; return this; }
+    SIPARIS_SERVIS indirimUygula(double oran) { this.toplam -= this.toplam * oran; return this; }
+    String siparisiKaydet() { return "ONAYLANDI: " + this.toplam + " TL"; }
+}`,
+        javaUsage: `// HİKAYE KODUM ZİNCİRİ (Büyük Harf Klon -> Küçük Harf Eylem)
+SIPARIS_SERVIS servis = new SIPARIS_SERVIS();
+String sonuc = servis.sepetiHesapla(5000.0)
+                     .indirimUygula(0.10)
+                     .siparisiKaydet();`,
+        htmlOutputCode: `<div class="service-box">⚡ Service Akışı: ONAYLANDI: 4500.0 TL (%10 İndirim Uygulandı)</div>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#fef3c7; color:#92400e; border-radius:6px; font-weight:700;">⚡ Service Akışı: ONAYLANDI: 4500.0 TL (%10 İndirim Uygulandı)</div>`
+      },
+      {
+        id: "kume_12",
+        layer: "SERVICE",
+        badge: "Küme 12 • Oturum & Yetki Kontrolü",
+        title: "OTURUM — Kullanıcı Girişi & Token Doğrulama Kümesi",
+        subtitle: "Canlı veritabanından kullanıcı şifresini kontrol eder ve oturum anahtarı üretir.",
+        commands: ["kullaniciAra()", "sifreKontrol()", "yetkiVer()", "anahtarUret()"],
+        javaDefinition: `class OTURUM {
+    String rol = "MISAFIR";
+
+    OTURUM kullaniciAra(String eposta) { return this; }
+    OTURUM yetkiVer(String rol) { this.rol = rol; return this; }
+    String anahtarUret() { return "TOKEN_" + rol + "_2026"; }
+}`,
+        javaUsage: `// KLONLA VE OTURUM AÇ
+OTURUM oturum = new OTURUM();
+String token = oturum.kullaniciAra("kerim@site.com")
+                     .yetkiVer("YONETICI")
+                     .anahtarUret();`,
+        htmlOutputCode: `<span class="token-box">🔑 Aktif Oturum: TOKEN_YONETICI_2026</span>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#e0e7ff; color:#3730a3; border-radius:6px; font-weight:700;">🔑 Aktif Oturum Anahtarı: TOKEN_YONETICI_2026</div>`
+      },
+      {
+        id: "kume_13",
+        layer: "CONTROLLER",
+        badge: "Küme 13 • Canlı HTML Tablo Dönüştürücü",
+        title: "HTML_TABLO — Veritabanı Listesini Canlı &lt;table&gt; Yapma Kümesi",
+        subtitle: "Java back-end'deki canlı veritabanı satırlarını doğrudan tarayıcıda açılacak saf HTML tablosuna çevirir.",
+        commands: ["baslikEkle()", "satirEkle()", "stilUygula()", "htmlOlustur()"],
+        javaDefinition: `class HTML_TABLO {
+    StringBuilder sb = new StringBuilder("<table border='1'>");
+
+    HTML_TABLO baslikEkle(String... basliklar) {
+        sb.append("<tr>");
+        for (String b : basliklar) sb.append("<th>").append(b).append("</th>");
+        sb.append("</tr>");
+        return this;
+    }
+    HTML_TABLO satirEkle(String... hucreler) {
+        sb.append("<tr>");
+        for (String h : hucreler) sb.append("<td>").append(h).append("</td>");
+        sb.append("</tr>");
+        return this;
+    }
+    String htmlOlustur() { return sb.append("</table>").toString(); }
+}`,
+        javaUsage: `// VERİTABANI VERİSİNİ CANLI HTML TABLOYA DÖNÜŞTÜR
+HTML_TABLO tablo = new HTML_TABLO();
+String canliHtml = tablo.baslikEkle("ID", "Ürün Adı", "Fiyat", "Stok")
+                        .satirEkle("101", "Mekanik Klavye", "2.190 ₺", "14 Adet")
+                        .satirEkle("102", "2K Monitör", "8.900 ₺", "6 Adet")
+                        .htmlOlustur();`,
+        htmlOutputCode: `<table border="1"><tr><th>ID</th><th>Ürün Adı</th><th>Fiyat</th><th>Stok</th></tr><tr><td>101</td><td>Mekanik Klavye</td><td>2.190 ₺</td><td>14 Adet</td></tr><tr><td>102</td><td>2K Monitör</td><td>8.900 ₺</td><td>6 Adet</td></tr></table>`,
+        livePreviewHtml: `<table style="width:100%; border-collapse:collapse; font-size:13px;"><tr style="background:#0f172a; color:#fff;"><th style="padding:6px; text-align:left;">ID</th><th style="padding:6px; text-align:left;">Ürün Adı</th><th style="padding:6px; text-align:left;">Fiyat</th><th style="padding:6px; text-align:left;">Stok</th></tr><tr style="border-bottom:1px solid #cbd5e1;"><td style="padding:6px;">101</td><td style="padding:6px;">Mekanik Klavye</td><td style="padding:6px;">2.190 ₺</td><td style="padding:6px;">14 Adet</td></tr><tr><td style="padding:6px;">102</td><td style="padding:6px;">2K Monitör</td><td style="padding:6px;">8.900 ₺</td><td style="padding:6px;">6 Adet</td></tr></table>`
+      },
+      {
+        id: "kume_14",
+        layer: "CONTROLLER",
+        badge: "Küme 14 • Canlı HTML Kart & Vitrin Dönüştürücü",
+        title: "HTML_KART — Veritabanı Kaydını Ürün/İlan Kartı Yapma Kümesi",
+        subtitle: "Veritabanındaki her bir kaydı başlık, açıklama, fiyat ve buton içeren HTML kartına dönüştürür.",
+        commands: ["baslik()", "aciklama()", "fiyatEtiketi()", "buton()", "renderHtml()"],
+        javaDefinition: `class HTML_KART {
+    String b, a, f, btn;
+
+    HTML_KART baslik(String b) { this.b = b; return this; }
+    HTML_KART aciklama(String a) { this.a = a; return this; }
+    HTML_KART fiyatEtiketi(String f) { this.f = f; return this; }
+    HTML_KART buton(String btn) { this.btn = btn; return this; }
+    String renderHtml() {
+        return "<div class='kart'><h3>" + b + "</h3><p>" + a + "</p><b>" + f + "</b><button>" + btn + "</button></div>";
+    }
+}`,
+        javaUsage: `// KLONLA VE CANLI HTML KART ÜRET
+HTML_KART kart = new HTML_KART();
+String kartHtml = kart.baslik("Ambalaj Kolisi (50'li Paket)")
+                      .aciklama("Çift oluklu mukavva, e-ticaret gönderimine uygun.")
+                      .fiyatEtiketi("420,00 ₺")
+                      .buton("Sepete Ekle")
+                      .renderHtml();`,
+        htmlOutputCode: `<div class="kart"><h3>Ambalaj Kolisi (50'li Paket)</h3><p>Çift oluklu mukavva, e-ticaret gönderimine uygun.</p><b>420,00 ₺</b><button>Sepete Ekle</button></div>`,
+        livePreviewHtml: `<div style="border:1px solid #cbd5e1; border-radius:8px; padding:10px; background:#fff;"><div style="font-weight:800; font-size:14px;">Ambalaj Kolisi (50'li Paket)</div><div style="font-size:12px; color:#475569; margin:4px 0;">Çift oluklu mukavva, e-ticaret gönderimine uygun.</div><div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;"><strong style="color:#0284c7;">420,00 ₺</strong><span style="background:#10b981; color:#fff; padding:3px 10px; border-radius:4px; font-size:12px; font-weight:700;">Sepete Ekle</span></div></div>`
+      },
+      {
+        id: "kume_15",
+        layer: "CONTROLLER",
+        badge: "Küme 15 • Canlı HTML Form Üretici",
+        title: "HTML_FORM — Veritabanına Veri Gönderen Form Kümesi",
+        subtitle: "Tarayıcıdan Java Back-End'e POST isteği atan saf HTML formunu tek zincirle üretir.",
+        commands: ["hedefUrl()", "metinKutusu()", "sayiKutusu()", "gonderButonu()", "bitir()"],
+        javaDefinition: `class HTML_FORM {
+    StringBuilder f = new StringBuilder();
+
+    HTML_FORM hedefUrl(String url) { f.append("<form action='").append(url).append("' method='POST'>"); return this; }
+    HTML_FORM metinKutusu(String ad, String etiket) { f.append("<input name='").append(ad).append("' placeholder='").append(etiket).append("'>"); return this; }
+    HTML_FORM gonderButonu(String yazi) { f.append("<button type='submit'>").append(yazi).append("</button>"); return this; }
+    String bitir() { return f.append("</form>").toString(); }
+}`,
+        javaUsage: `// KLONLA VE CANLI HTML FORM ÜRET
+HTML_FORM form = new HTML_FORM();
+String formHtml = form.hedefUrl("/api/urun-ekle")
+                      .metinKutusu("urun_adi", "Ürün Adını Giriniz")
+                      .metinKutusu("fiyat", "Fiyat (TL)")
+                      .gonderButonu("Veritabanına Kaydet")
+                      .bitir();`,
+        htmlOutputCode: `<form action="/api/urun-ekle" method="POST"><input name="urun_adi" placeholder="Ürün Adını Giriniz"><input name="fiyat" placeholder="Fiyat (TL)"><button type="submit">Veritabanına Kaydet</button></form>`,
+        livePreviewHtml: `<div style="display:flex; gap:6px; flex-wrap:wrap;"><input style="padding:5px 8px; border:1px solid #94a3b8; border-radius:4px; background:#fff; color:#0f172a; width:auto;" placeholder="Ürün Adını Giriniz" readonly><input style="padding:5px 8px; border:1px solid #94a3b8; border-radius:4px; background:#fff; color:#0f172a; width:110px;" placeholder="Fiyat (TL)" readonly><span style="background:#0284c7; color:#fff; padding:5px 12px; border-radius:4px; font-size:12px; font-weight:700;">Veritabanına Kaydet</span></div>`
+      },
+      {
+        id: "kume_16",
+        layer: "CONTROLLER",
+        badge: "Küme 16 • Tam Sayfa HTML & JSON Çıktı Motoru",
+        title: "SAYFA_URETICI — Tüm Back-End Verisini Tek HTML Dosyasına Basma Kümesi",
+        subtitle: "Veritabanı sorgusunu, başlığı, tabloyu ve formu birleştirip eksiksiz canlı HTML sayfası döndürür.",
+        commands: ["sayfaBasligi()", "govdeEkle()", "stilBagla()", "tamHtmlDondur()"],
+        javaDefinition: `class SAYFA_URETICI {
+    String baslik;
+    StringBuilder icerik = new StringBuilder();
+
+    SAYFA_URETICI sayfaBasligi(String baslik) { this.baslik = baslik; return this; }
+    SAYFA_URETICI govdeEkle(String htmlParca) { icerik.append(htmlParca); return this; }
+    String tamHtmlDondur() {
+        return "<!DOCTYPE html><html><head><title>" + baslik + "</title></head><body>" + icerik + "</body></html>";
+    }
+}`,
+        javaUsage: `// TÜM SİSTEMİ BİRLEŞTİR VE CANLI HTML SAYFASI ÜRET
+SAYFA_URETICI sayfa = new SAYFA_URETICI();
+String finalHtml = sayfa.sayfaBasligi("Canlı Stok & Sipariş Paneli")
+                        .govdeEkle(canliHtml)
+                        .govdeEkle(formHtml)
+                        .tamHtmlDondur();`,
+        htmlOutputCode: `<!DOCTYPE html><html><head><title>Canlı Stok & Sipariş Paneli</title></head><body><table>...</table><form>...</form></body></html>`,
+        livePreviewHtml: `<div style="padding:8px 12px; background:#0f172a; color:#38bdf8; border-radius:6px; font-weight:700;">🌐 Tam HTML Sayfası Üretildi: &lt;!DOCTYPE html&gt; ... &lt;body&gt; [Canlı Tablo + Canlı Form] &lt;/body&gt;&lt;/html&gt;</div>`
+      }
+    ];
+
+    const clustersGrid = document.getElementById("clustersGrid");
+    const searchInput = document.getElementById("searchInput");
+    const layerSelect = document.getElementById("layerSelect");
+    const categoryTabs = document.querySelectorAll(".cat-tab");
+    const runAllBtn = document.getElementById("runAllBtn");
+
+    let activeCategory = "ALL";
+    let openPreviews = new Set();
+
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // Java kodundaki BÜYÜK HARFLİ sınıf adlarını, 'new' kelimesini ve .komut() çağrılarını renklendirir
+    function highlightJavaSyntax(rawCode) {
+      let escaped = escapeHtml(rawCode);
+      // Yorum satırları
+      escaped = escaped.replace(/(\/\/.*)/g, '<span class="kw-cmt">$1</span>');
+      // String ifadeler
+      escaped = escaped.replace(/(&quot;.*?&quot;)/g, '<span class="kw-str">$1</span>');
+      // new anahtar kelimesi
+      escaped = escaped.replace(/\b(new)\b/g, '<span class="kw-new">$1</span>');
+      // BÜYÜK HARFLİ sınıf isimleri (en az 3 harfli büyük harf/alt çizgi kümeleri)
+      escaped = escaped.replace(/\b([A-Z][A-Z0-9_]{2,})\b/g, '<span class="kw-upper">$1</span>');
+      // Nokta ile çağrılan küçük harfli metotlar (.baglan, .ekle vb.)
+      escaped = escaped.replace(/\.([a-z][a-zA-Z0-9_]*)\(/g, '.<span class="kw-lower">$1</span>(');
+      return escaped;
+    }
+
+    function renderClusters() {
+      const query = searchInput.value.trim().toLocaleLowerCase("tr-TR");
+      const filtered = JAVA_CLUSTERS.filter((c) => {
+        if (activeCategory !== "ALL" && c.layer !== activeCategory) return false;
+        if (!query) return true;
+        const haystack = (
+          c.title + " " + c.subtitle + " " + c.commands.join(" ") + " " + c.javaUsage + " " + c.htmlOutputCode
+        ).toLocaleLowerCase("tr-TR");
+        return haystack.includes(query);
+      });
+
+      if (filtered.length === 0) {
+        clustersGrid.innerHTML = `<div class="cluster-card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Aramanızla eşleşen Java komut kümesi bulunamadı.</div>`;
+        return;
+      }
+
+      clustersGrid.innerHTML = filtered
+        .map((c) => {
+          const isOpen = openPreviews.has(c.id);
+          const chipsHtml = c.commands.map((cmd) => `<span class="cmd-chip">.${cmd}</span>`).join("");
+
+          return `
+            <article class="cluster-card">
+              <div class="cluster-header">
+                <div>
+                  <div class="cluster-title">${c.title}</div>
+                  <div class="cluster-sub">${c.subtitle}</div>
+                </div>
+                <span class="cluster-badge">${c.badge}</span>
+              </div>
+
+              <div>
+                <div class="step-label">1. Küme Sınıf Yapısı (Büyük Harfli Şablon)</div>
+                <pre>${highlightJavaSyntax(c.javaDefinition)}</pre>
+              </div>
+
+              <div>
+                <div class="step-label">2. Klonlama (new) ve Tak Tak Tak Nokta Zinciri Çağrısı</div>
+                <pre>${highlightJavaSyntax(c.javaUsage)}</pre>
+              </div>
+
+              <div class="cluster-actions">
+                <div class="commands-chips">${chipsHtml}</div>
+                <div style="display:flex; gap:0.4rem;">
+                  <button type="button" class="btn" onclick="copyClusterCode('${c.id}', this)">📋 Kodu Kopyala</button>
+                  <button type="button" class="btn btn-success" onclick="toggleHtmlPreview('${c.id}')">
+                    ${isOpen ? "🔽 HTML Çıktıyı Gizle" : "▶ Canlı HTML Çıktıyı Gör"}
+                  </button>
+                </div>
+              </div>
+
+              <div class="live-preview-box ${isOpen ? "open" : ""}" id="preview_${c.id}">
+                <div class="live-preview-header">
+                  <span>🌐 Üretilen Saf HTML Kodu & Canlı Ekran Görünümü</span>
+                </div>
+                <pre style="margin-bottom:0.4rem;">${escapeHtml(c.htmlOutputCode)}</pre>
+                <div class="rendered-html-sample">${c.livePreviewHtml}</div>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.toggleHtmlPreview = function (id) {
+      if (openPreviews.has(id)) {
+        openPreviews.delete(id);
+      } else {
+        openPreviews.add(id);
+      }
+      renderClusters();
+    };
+
+    window.copyClusterCode = function (id, btnEl) {
+      const item = JAVA_CLUSTERS.find((c) => c.id === id);
+      if (!item) return;
+      const fullText = item.javaDefinition + "\n\n" + item.javaUsage + "\n\n// Üretilen HTML:\n" + item.htmlOutputCode;
+      navigator.clipboard.writeText(fullText).then(() => {
+        const orig = btnEl.textContent;
+        btnEl.textContent = "✅ Kopyalandı";
+        setTimeout(() => {
+          btnEl.textContent = orig;
+        }, 1500);
+      });
+    };
+
+    runAllBtn.addEventListener("click", () => {
+      if (openPreviews.size === JAVA_CLUSTERS.length) {
+        openPreviews.clear();
+        runAllBtn.textContent = "▶ Tüm Kümeleri Canlı Çalıştır";
+      } else {
+        JAVA_CLUSTERS.forEach((c) => openPreviews.add(c.id));
+        runAllBtn.textContent = "🔽 Tüm Canlı Çıktıları Kapat";
+      }
+      renderClusters();
+    });
+
+    searchInput.addEventListener("input", renderClusters);
+
+    layerSelect.addEventListener("change", () => {
+      activeCategory = layerSelect.value;
+      categoryTabs.forEach((t) => {
+        t.classList.toggle("active", t.dataset.cat === activeCategory);
+      });
+      renderClusters();
+    });
+
+    categoryTabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        categoryTabs.forEach((t) => t.classList.remove("active"));
+        tab.classList.add("active");
+        activeCategory = tab.dataset.cat;
+        layerSelect.value = activeCategory;
+        renderClusters();
+      });
+    });
+
+    renderClusters();
+  </script>
+</body>
+</html>
